@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Sunlight Bookkeeping</title>
+<meta name="description" content="Privacy Policy for Sunlight Bookkeeping, a private QuickBooks Online bookkeeping integration published by Fresh Advisory Services.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Sunlight Bookkeeping</p>
+  <h1>Privacy Policy</h1>
+  <p class="lede">What the Sunlight Bookkeeping application accesses, where it
+  is kept, and who can see it.</p>
+  <p class="meta">
+    <strong>Application:</strong> Sunlight Bookkeeping<br>
+    <strong>Publisher:</strong> Fresh Advisory Services<br>
+    <strong>Contact:</strong> <a href="mailto:cole@bodnargroup.com">cole@bodnargroup.com</a><br>
+    <strong>Effective date:</strong> 2026-08-12
+  </p>
+</header>
+
+<div class="panel">
+  <p><strong>Summary.</strong> Sunlight Bookkeeping is a private, internal
+  application published by Fresh Advisory Services (&ldquo;FAS&rdquo;) and used
+  to perform bookkeeping for a client (the &ldquo;Client&rdquo;). It accesses a
+  single authorized QuickBooks Online company. It collects no information from
+  the public, has no user accounts, serves no advertising, and shares data with
+  no third parties.</p>
+</div>
+
+<h2>1. Roles</h2>
+<p>The Client owns its accounting data. FAS processes that data on the Client's
+behalf as its bookkeeping service provider, under a professional engagement
+between the two parties. FAS does not use the Client's data for any purpose
+other than delivering those services.</p>
+
+<h2>2. Data accessed</h2>
+<p>The Application reads from and writes to the authorized QuickBooks Online
+company via the official Intuit Developer API, using the
+<code>com.intuit.quickbooks.accounting</code> scope.</p>
+<table>
+  <tr><th>Category</th><th>Detail</th><th>Access</th></tr>
+  <tr>
+    <td>Company profile</td>
+    <td>Company name, legal name, fiscal year start, subscription tier</td>
+    <td>Read</td>
+  </tr>
+  <tr>
+    <td>Chart of accounts &amp; classes</td>
+    <td>Account numbers, names, types, hierarchy; departmental class list</td>
+    <td>Read / write</td>
+  </tr>
+  <tr>
+    <td>Journal entries</td>
+    <td>Revenue summaries, historical trial balances, period activity, recognition entries</td>
+    <td>Read / write</td>
+  </tr>
+  <tr>
+    <td>Vendor records</td>
+    <td>Business names, business addresses, business phone numbers, internal vendor codes</td>
+    <td>Read / write</td>
+  </tr>
+  <tr>
+    <td>Reports</td>
+    <td>Trial balance, profit &amp; loss by class, balance sheet</td>
+    <td>Read</td>
+  </tr>
+</table>
+<p><strong>This Application has write access.</strong> It creates and modifies
+accounting records as part of performing bookkeeping. It is not a
+reporting-only tool.</p>
+
+<h2>3. Information the Application does not access</h2>
+<ul>
+  <li>Payment card numbers, bank account numbers, or other payment instrument data. Point-of-sale data reaches the Application only as aggregated totals.</li>
+  <li>Consumer or end-customer personal information.</li>
+  <li>Employee personal information. Payroll reaches the books as summary journal entries only, not as individual employee records.</li>
+  <li>Social Security numbers, taxpayer identification numbers, or government identifiers.</li>
+  <li>Health information, biometric data, or geolocation data.</li>
+</ul>
+<p>The Application does not collect information from members of the public, and
+has no public interface through which such information could be submitted.</p>
+
+<h2>4. Storage and security</h2>
+<p>The Application runs on a single self-hosted server controlled by FAS. It is
+not a cloud service, exposes no public endpoint, and accepts no inbound
+connections from the internet.</p>
+<ul>
+  <li><strong>OAuth credentials</strong> are stored in a 1Password vault, encrypted at rest, and retrieved at runtime only. They are never written to source code, logs, or version control. Local credential files carry filesystem permissions of <code>0600</code>.</li>
+  <li><strong>Accounting working files</strong> — source exports and reconciliation worksheets — are stored on the same server, readable only by the single operating system account that runs the Application.</li>
+  <li><strong>QuickBooks Online is the system of record.</strong> The Application maintains no independent database of the Client's financial records.</li>
+  <li>All communication with Intuit uses HTTPS with TLS.</li>
+</ul>
+
+<h2>5. Data sharing</h2>
+<p>No data accessed by the Application is sold, rented, traded, or shared with
+any third party. Access is limited to FAS personnel performing the engagement,
+the Client's own accounting personnel, and the Client's outside accountants
+under existing professional engagement. The Application contains no advertising,
+analytics, tracking, or telemetry of any kind.</p>
+
+<h2>6. Data retention</h2>
+<p>Accounting records are retained in QuickBooks Online for the periods required
+by applicable tax and recordkeeping law. Working files are retained for the
+duration of the engagement and the records-retention period that follows. OAuth
+credentials are retained only while the integration is active and are destroyed
+when authorization is revoked. The Client may request deletion of locally cached
+data by contacting the address above.</p>
+
+<h2>7. Revoking access</h2>
+<p>An administrator of the authorized QuickBooks Online company may disconnect
+the Application at any time from within QuickBooks Online. Upon disconnection,
+Intuit invalidates the Application's tokens and they are deleted from storage.
+See the <a href="disconnect.html">disconnect page</a>.</p>
+
+<h2>8. Security incidents</h2>
+<p>If FAS becomes aware that OAuth credentials or Client accounting data have
+been exposed, it will revoke the affected credentials immediately, re-authorize
+the integration with new credentials, and notify the Client and any parties
+required by applicable law.</p>
+
+<h2>9. Children</h2>
+<p>The Application is business accounting software. It is not directed at
+children and collects no information from them.</p>
+
+<h2>10. Changes to this policy</h2>
+<p>Updates will be posted at this address, and the effective date above will be
+updated. Material changes will be communicated to the Client.</p>
+
+<h2>11. Contact</h2>
+<p><a href="mailto:cole@bodnargroup.com">cole@bodnargroup.com</a></p>
+
+<footer>
+  <a href="index.html">Home</a>
+  <a href="eula.html">End-User License Agreement</a>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disconnect — Sunlight Bookkeeping</title>
+<meta name="description" content="How to revoke the Sunlight Bookkeeping integration's access to a QuickBooks Online company.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Sunlight Bookkeeping</p>
+  <h1>Disconnect from QuickBooks Online</h1>
+  <p class="lede">How to revoke the bookkeeping integration's access, and what
+  happens when you do.</p>
+</header>
+
+<div class="panel">
+  <p>Access can be revoked at any time by an administrator of the authorized
+  QuickBooks Online company. No request to Fresh Advisory Services is required,
+  and revocation takes effect immediately.</p>
+</div>
+
+<h2>How to disconnect</h2>
+<ol>
+  <li>Sign in to the QuickBooks Online company as an administrator.</li>
+  <li>Open <strong>Settings</strong> &rarr; <strong>Manage apps</strong> (also shown as <strong>Apps</strong> &rarr; <strong>My Apps</strong>).</li>
+  <li>Find <strong>Sunlight Bookkeeping</strong> in the list.</li>
+  <li>Choose <strong>Disconnect</strong> and confirm.</li>
+</ol>
+
+<h2>What happens immediately</h2>
+<ul>
+  <li>Intuit invalidates the application's access and refresh tokens. Every subsequent API call fails.</li>
+  <li>The application stops posting journal entries and stops reading reports.</li>
+  <li>The stored tokens are deleted from the 1Password vault on the self-hosted server.</li>
+</ul>
+
+<h2>What happens to the data</h2>
+<p>The company's accounting records stay exactly where they are, in QuickBooks
+Online. QuickBooks Online is the system of record; the application keeps no
+independent copy of the books, so disconnection removes nothing from them.
+Entries already posted remain posted and can be reviewed or edited normally in
+QuickBooks Online.</p>
+<p>Working files held on the Fresh Advisory Services server &mdash; source
+exports and reconciliation worksheets &mdash; belong to the client and are
+retained under the engagement's records-retention terms. They contain no
+QuickBooks Online credentials.</p>
+
+<h2>Reconnecting later</h2>
+<p>An administrator can re-authorize at any time. See the
+<a href="connect.html">connect page</a>. Reconnecting issues fresh tokens and
+resumes normal operation; nothing needs to be rebuilt.</p>
+
+<h2>Contact</h2>
+<p>Questions about disconnection or data handling:
+<a href="mailto:cole@bodnargroup.com">cole@bodnargroup.com</a></p>
+
+<footer>
+  <a href="index.html">Home</a>
+  <a href="connect.html">Connect</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="eula.html">End-User License Agreement</a>
+</footer>
+
+</div>
+</body>
+</html>

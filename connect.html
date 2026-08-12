@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect — Sunlight Bookkeeping</title>
+<meta name="description" content="How the Sunlight Bookkeeping integration is authorized against a QuickBooks Online company.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Sunlight Bookkeeping</p>
+  <h1>Connect to QuickBooks Online</h1>
+  <p class="lede">How the bookkeeping integration is authorized against a
+  QuickBooks Online company.</p>
+</header>
+
+<div class="panel">
+  <p>Sunlight Bookkeeping is a private, internal application published by Fresh
+  Advisory Services. It is authorized against a single QuickBooks Online
+  company under a written bookkeeping engagement, and is not available for
+  general connection.</p>
+</div>
+
+<h2>Who can connect it</h2>
+<p>Only an administrator of the QuickBooks Online company covered by the
+engagement can authorize the integration. There is no self-service signup, and
+no account to create.</p>
+
+<h2>How authorization works</h2>
+<ol>
+  <li>An administrator signs in to the QuickBooks Online company.</li>
+  <li>The administrator opens the Intuit authorization page for the application and reviews the requested access.</li>
+  <li>On approval, Intuit issues the application an access token and a refresh token scoped to that company.</li>
+  <li>The tokens are stored in a 1Password vault on the self-hosted server that runs the integration. They are never written to source code or version control.</li>
+</ol>
+
+<h2>What access is requested</h2>
+<p>A single scope: <code>com.intuit.quickbooks.accounting</code>. This permits
+reading <strong>and writing</strong> accounting records &mdash; the chart of
+accounts, classes, vendors, journal entries, and financial reports &mdash;
+within the authorized company only. Write access is required because the
+application performs bookkeeping, not just reporting. No payroll, payments, or
+customer-facing scopes are requested.</p>
+
+<h2>Reconnecting</h2>
+<p>Authorization may lapse if it goes unused for an extended period, if
+credentials are rotated, or if the connection is revoked. Reconnecting repeats
+the same steps above; an administrator re-authorizes and new tokens replace the
+old ones. No accounting data is lost when this happens, because QuickBooks
+Online remains the system of record throughout.</p>
+
+<h2>Disconnecting</h2>
+<p>The connection can be revoked at any time. See the
+<a href="disconnect.html">disconnect page</a>.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:cole@bodnargroup.com">cole@bodnargroup.com</a></p>
+
+<footer>
+  <a href="index.html">Home</a>
+  <a href="disconnect.html">Disconnect</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="eula.html">End-User License Agreement</a>
+</footer>
+
+</div>
+</body>
+</html>
