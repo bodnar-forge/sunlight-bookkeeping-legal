@@ -28,8 +28,10 @@
   application published by Fresh Advisory Services (&ldquo;FAS&rdquo;) and used
   to perform bookkeeping for a client (the &ldquo;Client&rdquo;). It accesses a
   single authorized QuickBooks Online company. It collects no information from
-  the public, has no user accounts, serves no advertising, and shares data with
-  no third parties.</p>
+  the public, has no user accounts, and serves no advertising. Accounting data
+  is not sold or shared with third parties, with one disclosed exception: a
+  generative AI assistant used by FAS personnel as a bookkeeping aid, described
+  in <a href="#ai">section 5</a>.</p>
 </div>
 
 <h2>1. Roles</h2>
@@ -96,14 +98,33 @@ connections from the internet.</p>
   <li>All communication with Intuit uses HTTPS with TLS.</li>
 </ul>
 
-<h2>5. Data sharing</h2>
-<p>No data accessed by the Application is sold, rented, traded, or shared with
-any third party. Access is limited to FAS personnel performing the engagement,
-the Client's own accounting personnel, and the Client's outside accountants
-under existing professional engagement. The Application contains no advertising,
-analytics, tracking, or telemetry of any kind.</p>
+<h2 id="ai">5. Use of generative AI</h2>
+<p>The Application itself contains no generative AI. It is a deterministic
+client that calls the QuickBooks Online Accounting API.</p>
+<p>Separately, FAS personnel use a generative AI assistant (Anthropic's Claude,
+via Anthropic's commercial API) as a bookkeeping aid alongside the Application —
+to author and maintain its source code, to map legacy account codes to the
+current chart of accounts, and to reconcile balances and verify that posted
+entries agree to source records. Accounting data disclosed to that service is
+limited to account and class names and numbers, trial balance and
+profit-and-loss figures, journal entry lines, and vendor business names.</p>
+<p>No consumer or end-customer personal information, payment instrument data, or
+individual employee records are disclosed to that service. The data is processed
+under Anthropic's commercial API terms and is not used for model training. No AI
+functionality is exposed to any end user; there is no chatbot and no
+customer-facing AI. Accounting output remains subject to review by FAS personnel
+and the Client's accountants, and QuickBooks Online remains the system of
+record, where every posting is auditable and reversible.</p>
 
-<h2>6. Data retention</h2>
+<h2>6. Data sharing</h2>
+<p>Apart from the AI processing described in section 5, no data accessed by the
+Application is sold, rented, traded, or shared with any third party. Access is
+limited to FAS personnel performing the engagement, the Client's own accounting
+personnel, and the Client's outside accountants under existing professional
+engagement. The Application contains no advertising, analytics, tracking, or
+telemetry of any kind.</p>
+
+<h2>7. Data retention</h2>
 <p>Accounting records are retained in QuickBooks Online for the periods required
 by applicable tax and recordkeeping law. Working files are retained for the
 duration of the engagement and the records-retention period that follows. OAuth
@@ -111,27 +132,27 @@ credentials are retained only while the integration is active and are destroyed
 when authorization is revoked. The Client may request deletion of locally cached
 data by contacting the address above.</p>
 
-<h2>7. Revoking access</h2>
+<h2>8. Revoking access</h2>
 <p>An administrator of the authorized QuickBooks Online company may disconnect
 the Application at any time from within QuickBooks Online. Upon disconnection,
 Intuit invalidates the Application's tokens and they are deleted from storage.
 See the <a href="disconnect.html">disconnect page</a>.</p>
 
-<h2>8. Security incidents</h2>
+<h2>9. Security incidents</h2>
 <p>If FAS becomes aware that OAuth credentials or Client accounting data have
 been exposed, it will revoke the affected credentials immediately, re-authorize
 the integration with new credentials, and notify the Client and any parties
 required by applicable law.</p>
 
-<h2>9. Children</h2>
+<h2>10. Children</h2>
 <p>The Application is business accounting software. It is not directed at
 children and collects no information from them.</p>
 
-<h2>10. Changes to this policy</h2>
+<h2>11. Changes to this policy</h2>
 <p>Updates will be posted at this address, and the effective date above will be
 updated. Material changes will be communicated to the Client.</p>
 
-<h2>11. Contact</h2>
+<h2>12. Contact</h2>
 <p><a href="mailto:cole@bodnargroup.com">cole@bodnargroup.com</a></p>
 
 <footer>
